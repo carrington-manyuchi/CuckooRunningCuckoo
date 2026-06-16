@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		E6C4F61F2FE01C24005000DB /* Cuckoo in Frameworks */ = {isa = PBXBuildFile; productRef = E6C4F61E2FE01C24005000DB /* Cuckoo */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		E6C4F6012FE01BD5005000DB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -59,6 +63,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E6C4F61F2FE01C24005000DB /* Cuckoo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -121,6 +126,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = E6C4F6172FE01BD5005000DB /* Build configuration list for PBXNativeTarget "CuckooRunningCuckooTests" */;
 			buildPhases = (
+				E6C4F67C2FE01CF6005000DB /* Generate Cuckoo Mocks */,
 				E6C4F5FC2FE01BD5005000DB /* Sources */,
 				E6C4F5FD2FE01BD5005000DB /* Frameworks */,
 				E6C4F5FE2FE01BD5005000DB /* Resources */,
@@ -128,6 +134,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				E6CE5FF52FE13E6A0043A292 /* PBXTargetDependency */,
 				E6C4F6022FE01BD5005000DB /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
@@ -135,6 +142,7 @@
 			);
 			name = CuckooRunningCuckooTests;
 			packageProductDependencies = (
+				E6C4F61E2FE01C24005000DB /* Cuckoo */,
 			);
 			productName = CuckooRunningCuckooTests;
 			productReference = E6C4F6002FE01BD5005000DB /* CuckooRunningCuckooTests.xctest */;
@@ -195,6 +203,9 @@
 			);
 			mainGroup = E6C4F5EA2FE01BCD005000DB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E6C4F61D2FE01C24005000DB /* XCRemoteSwiftPackageReference "Cuckoo" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = E6C4F5F42FE01BCD005000DB /* Products */;
 			projectDirPath = "";
@@ -231,6 +242,27 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		E6C4F67C2FE01CF6005000DB /* Generate Cuckoo Mocks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Generate Cuckoo Mocks";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n# Skip for indexing\nif [ $ACTION == \"indexbuild\" ]; then\n  exit 0\nfi\n\n# Skip for preview builds\nif [ \"${ENABLE_PREVIEWS}\" = \"YES\" ]; then\n  exit 0\nfi\n\n# ============================================\n# CUCKOO MOCK GENERATION\n# ============================================\n\n# Only run for Debug configuration\nif [ \"$CONFIGURATION\" != \"Debug\" ]; then\n    exit 0\nfi\n\necho \"🔧 Starting Cuckoo mock generation...\"\n\n# Find the Cuckoo executable\nCUCKOO_PATH=$(find \"${BUILD_DIR}/../../SourcePackages/checkouts/Cuckoo\" -name \"cuckoo\" -type f 2>/dev/null | head -1)\n\nif [ -z \"$CUCKOO_PATH\" ]; then\n    # Try alternative location in DerivedData\n    CUCKOO_PATH=$(find \"${BUILD_DIR}\" -name \"cuckoo\" -type f -perm +111 2>/dev/null | head -1)\nfi\n\nif [ -z \"$CUCKOO_PATH\" ]; then\n    echo \"⚠️ Cuckoo not found - skipping mock generation\"\n    echo \"Make sure Cuckoo is added to CuckooRunningCuckooTests target via SPM\"\n    exit 0\nfi\n\necho \"✅ Found Cuckoo at: $CUCKOO_PATH\"\n\n# Generate mocks for NetworkService\n\"$CUCKOO_PATH\" generate \\\n    --testable EmployeeOnboardingProcess \\\n    --output \"${PROJECT_DIR}/CuckooRunningCuckooTests/CuckooGeneratedMocks.swift\" \\\n    \"${PROJECT_DIR}/CuckooRunningCuckooTests/Network Service/NetworkService.swift\"\n\nif [ $? -eq 0 ]; then\n    echo \"✅ Cuckoo mocks generated successfully at:\"\n    echo \"   ${PROJECT_DIR}/CuckooRunningCuckooTests/CuckooGeneratedMocks.swift\"\nelse\n    echo \"❌ Cuckoo generation failed\"\n    exit 1\nfi\n\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		E6C4F5EF2FE01BCD005000DB /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -265,6 +297,10 @@
 			isa = PBXTargetDependency;
 			target = E6C4F5F22FE01BCD005000DB /* CuckooRunningCuckoo */;
 			targetProxy = E6C4F60B2FE01BD5005000DB /* PBXContainerItemProxy */;
+		};
+		E6CE5FF52FE13E6A0043A292 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = E6CE5FF42FE13E6A0043A292 /* CuckooPluginSingleFile */;
 		};
 /* End PBXTargetDependency section */
 
@@ -570,6 +606,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E6C4F61D2FE01C24005000DB /* XCRemoteSwiftPackageReference "Cuckoo" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Brightify/Cuckoo.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E6C4F61E2FE01C24005000DB /* Cuckoo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6C4F61D2FE01C24005000DB /* XCRemoteSwiftPackageReference "Cuckoo" */;
+			productName = Cuckoo;
+		};
+		E6CE5FF42FE13E6A0043A292 /* CuckooPluginSingleFile */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6C4F61D2FE01C24005000DB /* XCRemoteSwiftPackageReference "Cuckoo" */;
+			productName = "plugin:CuckooPluginSingleFile";
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = E6C4F5EB2FE01BCD005000DB /* Project object */;
 }

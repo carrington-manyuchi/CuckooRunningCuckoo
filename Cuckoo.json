@@ -1,0 +1,9 @@
+{
+    "targetName": "CuckooRunningCuckooTests",
+    "inputDir": "CuckooRunningCuckoo",
+    "inputFiles": [
+        "Service/NetworkService.swift",
+        "Service/URLSessionProtocol.swift"
+    ],
+    "outputFile": "CuckooRunningCuckooTests/GeneratedMocks.swift"
+}

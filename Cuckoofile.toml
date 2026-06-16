@@ -1,0 +1,7 @@
+[modules.CuckooRunningCuckooTests]
+imports = ["Foundation"]
+testableImports = ["CuckooRunningCuckoo"]
+sources = [
+    "CuckooRunningCuckoo/Service/NetworkService.swift",
+    "CuckooRunningCuckoo/Service/URLSessionProtocol.swift",
+]
